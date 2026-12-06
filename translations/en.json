@@ -1,0 +1,15 @@
+{
+  "theme.agora.feed": "Discussions feed",
+  "theme.agora.by": "by {author}",
+  "theme.agora.comments": "{count, plural, one {# comment} other {# comments}}",
+  "theme.agora.views": "{count, plural, one {# view} other {# views}}",
+  "theme.agora.solved": "Solved",
+  "theme.agora.open": "Open question",
+  "theme.agora.about": "About this community",
+  "theme.agora.threads": "Threads",
+  "theme.agora.posts": "Posts",
+  "theme.agora.members": "Members",
+  "theme.agora.communities": "Communities",
+  "theme.agora.tags": "Popular tags",
+  "theme.agora.setting.about": "Show the \"About this community\" card beside the discussions feed"
+}

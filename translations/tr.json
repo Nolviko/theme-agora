@@ -1,0 +1,15 @@
+{
+  "theme.agora.feed": "Tartışma akışı",
+  "theme.agora.by": "{author} tarafından",
+  "theme.agora.comments": "{count, plural, other {# yorum}}",
+  "theme.agora.views": "{count, plural, other {# görüntülenme}}",
+  "theme.agora.solved": "Çözüldü",
+  "theme.agora.open": "Açık soru",
+  "theme.agora.about": "Bu topluluk hakkında",
+  "theme.agora.threads": "Konular",
+  "theme.agora.posts": "Mesajlar",
+  "theme.agora.members": "Üyeler",
+  "theme.agora.communities": "Topluluklar",
+  "theme.agora.tags": "Popüler etiketler",
+  "theme.agora.setting.about": "Tartışma akışının yanında \"Bu topluluk hakkında\" kartını göster"
+}

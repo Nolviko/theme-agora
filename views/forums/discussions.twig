@@ -1,0 +1,65 @@
+{#- Agora discussions feed (theme API 1.2): a link-aggregator feed. Each discussion is a card with its reply count
+   in a left rail, the forum and author above the title, and tags, comments and views below; a sidebar shows an
+   "about" card and the communities. There are no votes or scores (core decision). No inline style (CSP). #}
+{% extends '@core/forums/discussions.twig' %}
+
+{% block content %}
+<div class="ag-layout">
+<div class="ag-feed">
+<h1 class="ag-title" dir="auto">{{ title }}</h1>
+{% if discussions is empty %}
+<div class="panel empty"><p>{{ t('forums.feed.empty') }}</p></div>
+{% else %}
+<ul class="ag-cards" aria-label="{{ t('theme.agora.feed') }}">
+{% for discussion in discussions %}{{ block('discussion_row') }}{% endfor %}
+</ul>
+{% endif %}
+{% if more is not null %}
+<nav aria-label="{{ t('forums.show.pages') }}">
+<ul class="pagination"><li><a rel="next" href="{{ more|safe_url }}" class="btn btn-s">{{ t('forums.feed.more') }}</a></li></ul>
+</nav>
+{% endif %}
+</div>
+<aside class="ag-side" aria-label="{{ t('theme.agora.communities') }}">
+{% if theme_setting('about') %}{% set stats = forum_stats() %}
+<section class="ag-box ag-about">
+<h2>{{ t('theme.agora.about') }}</h2>
+{% if site.name|default('') %}<p class="ag-site"><bdi>{{ site.name }}</bdi></p>{% endif %}
+{% if site.description|default('') %}<p class="meta" dir="auto">{{ site.description }}</p>{% endif %}
+<dl class="ag-stats">
+<div><dt>{{ t('theme.agora.members') }}</dt><dd>{{ stats.members|format_number }}</dd></div>
+<div><dt>{{ t('theme.agora.threads') }}</dt><dd>{{ stats.threads|format_number }}</dd></div>
+<div><dt>{{ t('theme.agora.posts') }}</dt><dd>{{ stats.posts|format_number }}</dd></div>
+</dl>
+</section>
+{% endif %}
+{% if forums is not empty %}
+<section class="ag-box">
+<h2>{{ t('theme.agora.communities') }}</h2>
+<ul class="ag-communities">
+{% for forum in forums %}
+{% if forum.url is null %}<li class="ag-group"><bdi>{{ forum.title }}</bdi></li>
+{% else %}<li{% if forum.sub %} class="ag-sub"{% endif %}><a href="{{ forum.url|safe_url }}"><span class="ag-dot" aria-hidden="true">{{ forum.title|first }}</span><bdi>{{ forum.title }}</bdi></a></li>{% endif %}
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+{% if tag_list|default([]) is not empty %}
+<section class="ag-box">
+<h2>{{ t('theme.agora.tags') }}</h2>
+<p class="ag-tags">{% for tag in tag_list %}<a class="chip chip-tag" href="{{ tag.url|safe_url }}"{% if tag.current %} aria-current="page"{% endif %}>#<bdi>{{ tag.name }}</bdi></a> {% endfor %}</p>
+</section>
+{% endif %}
+</aside>
+</div>
+{% endblock %}
+
+{% block discussion_row %}<li class="ag-card{{ discussion.unread ? ' t-unread' : '' }}">
+<div class="ag-rail"><b>{{ discussion.replies|format_number }}</b><svg class="ic ag-rail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"></path></svg></div>
+<div class="ag-body">
+<p class="ag-meta">{% if discussion.forumUrl is not null %}<a class="ag-forum" href="{{ discussion.forumUrl|safe_url }}"><span class="ag-dot" aria-hidden="true">{{ discussion.forumTitle|first }}</span><bdi>{{ discussion.forumTitle }}</bdi></a> · {% endif %}{{ t('theme.agora.by', {author: discussion.authorName ?? t('threads.show.removed_account')}) }}{% if discussion.lastPostAt is not null %} · <span>{{ discussion.lastPostAt|format_datetime }}</span>{% endif %}{% if discussion.unread %} <span class="chip chip-new">{{ t('forums.show.unread') }}</span>{% endif %}</p>
+<h2 class="ag-card-title"><a href="{{ discussion.url|safe_url }}">{% if discussion.prefix %}<span class="{{ discussion.prefix.class }}"><bdi>{{ discussion.prefix.label }}</bdi></span> {% endif %}<bdi>{{ discussion.title|censor }}</bdi></a></h2>
+{% if discussion.question or discussion.tags is not empty or discussion.locked %}<p class="ag-chips">{% if discussion.question %}<span class="chip {{ discussion.solved ? 'ag-ok' : 'chip-amber' }}">{{ t(discussion.solved ? 'theme.agora.solved' : 'theme.agora.open') }}</span> {% endif %}{% for tag in discussion.tags %}<a class="chip chip-tag" href="{{ tag.url|safe_url }}">#<bdi>{{ tag.name }}</bdi></a> {% endfor %}{% if discussion.locked %}<span class="chip">{{ t('forums.show.locked') }}</span>{% endif %}</p>{% endif %}
+<p class="ag-foot"><a href="{{ discussion.url|safe_url }}">{{ t('theme.agora.comments', {count: discussion.replies}) }}</a>{% if discussion.views is not null %}<span>{{ t('theme.agora.views', {count: discussion.views}) }}</span>{% endif %}</p>
+</div>
+</li>{% endblock %}

@@ -1,0 +1,23 @@
+{
+  "id": "agora",
+  "parent": "default",
+  "version": "1.0.0",
+  "engine": 1,
+  "minimum_php": "8.2.35",
+  "requires": ">=1.0.0-rc.4",
+  "assets": [
+    "agora.css"
+  ],
+  "slots": [],
+  "upstream": {
+    "forums/discussions.twig": "be8467ba8a10233a279b13b991a7e8afee5b6f5aa6b5ba413f12eb1ee5be65dc"
+  },
+  "translations": [
+    "en",
+    "tr"
+  ],
+  "settings": {
+    "about": {"type": "boolean", "default": true, "label": "theme.agora.setting.about"}
+  },
+  "repository": "Nolviko/theme-agora"
+}
