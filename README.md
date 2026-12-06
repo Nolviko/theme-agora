@@ -19,7 +19,7 @@ shows replies.
 
 - **About this community** card beside the feed (on by default).
 
-The accent colour follows the site accent chosen under Admin -> Site settings; Agora's own is orange-red.
+The accent colour follows the site accent chosen under Admin -> Site settings; Agora's own is a soft indigo.
 
 ## Requirements
 

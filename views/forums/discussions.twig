@@ -23,8 +23,8 @@
 <aside class="ag-side" aria-label="{{ t('theme.agora.communities') }}">
 {% if theme_setting('about') %}{% set stats = forum_stats() %}
 <section class="ag-box ag-about">
+<div class="ag-about-head">{% if site.name|default('') %}<span class="ag-about-mark" aria-hidden="true">{{ site.name|first }}</span><p class="ag-site"><bdi>{{ site.name }}</bdi></p>{% endif %}</div>
 <h2>{{ t('theme.agora.about') }}</h2>
-{% if site.name|default('') %}<p class="ag-site"><bdi>{{ site.name }}</bdi></p>{% endif %}
 {% if site.description|default('') %}<p class="meta" dir="auto">{{ site.description }}</p>{% endif %}
 <dl class="ag-stats">
 <div><dt>{{ t('theme.agora.members') }}</dt><dd>{{ stats.members|format_number }}</dd></div>
@@ -60,6 +60,6 @@
 <p class="ag-meta">{% if discussion.forumUrl is not null %}<a class="ag-forum" href="{{ discussion.forumUrl|safe_url }}"><span class="ag-dot" aria-hidden="true">{{ discussion.forumTitle|first }}</span><bdi>{{ discussion.forumTitle }}</bdi></a> · {% endif %}{{ t('theme.agora.by', {author: discussion.authorName ?? t('threads.show.removed_account')}) }}{% if discussion.lastPostAt is not null %} · <span>{{ discussion.lastPostAt|format_datetime }}</span>{% endif %}{% if discussion.unread %} <span class="chip chip-new">{{ t('forums.show.unread') }}</span>{% endif %}</p>
 <h2 class="ag-card-title"><a href="{{ discussion.url|safe_url }}">{% if discussion.prefix %}<span class="{{ discussion.prefix.class }}"><bdi>{{ discussion.prefix.label }}</bdi></span> {% endif %}<bdi>{{ discussion.title|censor }}</bdi></a></h2>
 {% if discussion.question or discussion.tags is not empty or discussion.locked %}<p class="ag-chips">{% if discussion.question %}<span class="chip {{ discussion.solved ? 'ag-ok' : 'chip-amber' }}">{{ t(discussion.solved ? 'theme.agora.solved' : 'theme.agora.open') }}</span> {% endif %}{% for tag in discussion.tags %}<a class="chip chip-tag" href="{{ tag.url|safe_url }}">#<bdi>{{ tag.name }}</bdi></a> {% endfor %}{% if discussion.locked %}<span class="chip">{{ t('forums.show.locked') }}</span>{% endif %}</p>{% endif %}
-<p class="ag-foot"><a href="{{ discussion.url|safe_url }}">{{ t('theme.agora.comments', {count: discussion.replies}) }}</a>{% if discussion.views is not null %}<span>{{ t('theme.agora.views', {count: discussion.views}) }}</span>{% endif %}</p>
+<p class="ag-foot"><a class="ag-pill" href="{{ discussion.url|safe_url }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"></path></svg>{{ t('theme.agora.comments', {count: discussion.replies}) }}</a>{% if discussion.views is not null %}<span class="ag-pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>{{ t('theme.agora.views', {count: discussion.views}) }}</span>{% endif %}</p>
 </div>
 </li>{% endblock %}
